@@ -1,0 +1,27 @@
+{% set siteTitle = site.title or "Bima Jaano" %}
+{% set pageTitle = title or settings.seo_title or siteTitle %}
+{% set pageDesc = description or settings.seo_description or "Insurance knowledge hub" %}
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<meta name="google-site-verification" content="YOUR_VERIFICATION_CODE_HERE">
+<link rel="stylesheet" href="/assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+</head><body>
+<header class="header"><div class="container">
+  <h1 class="brand">Bima Jaano</h1>
+  <p class="tagline">{{ settings.tagline }}</p>
+  <nav class="nav">
+    <a href="/">Home</a>
+    <a href="/articles/">Articles</a>
+    <a href="/terms/">Insurance Terms</a>
+    <a href="/faq/">Q&amp;A</a>
+    <a href="/news/">News</a>
+    <a href="/admin/">Admin</a>
+  </nav>
+</div></header>
+<main class="container">{{ content | safe }}</main>
+<footer>© {{ "now" | date | dateIso }} Bima Jaano — Educational content only.</footer>
+</body></html>

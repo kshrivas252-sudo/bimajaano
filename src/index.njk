@@ -1,0 +1,54 @@
+{% extends "layouts/base.njk" %}
+{% set title = "Bima Jaano — Insurance Knowledge Hub" %}
+{% set description = "Understand insurance in simple terms. Articles, news, FAQs, and a coverage calculator." %}
+{% block content %}
+<section class="card grid2">
+  <div>
+    <h2>Insurance Needs Calculator <span style="font-size:.8rem;opacity:.6">v{{ "now" | date }}</span></h2>
+    <p class="small">Formula: <b>(60 − Age) × (Income − Expenses)</b></p>
+    <label>Age<br><input id="age" type="number" min="18" max="80" value="30"></label>
+    <label>Annual Income (₹)<br><input id="inc" type="number" value="500000"></label>
+    <label>Annual Expenses (₹)<br><input id="exp" type="number" value="200000"></label>
+    <button class="btn" onclick="calc()">Calculate</button>
+    <div id="out" style="margin-top:10px"></div>
+  </div>
+  <div><img class="thumb" src="{{ settings.hero_image }}" alt="Hero"></div>
+</section>
+
+<section class="card">
+  <h3>Featured Articles</h3>
+  <ul class="clean">
+  {% for post in collections.articles | reverse | slice(0,6) %}
+    <li>
+      <h4><a href="{{ post.url }}">{{ post.data.title }}</a></h4>
+      <div class="small">{{ post.date | dateIso }} • {{ post.data.category or "General" }}</div>
+      <p>{{ post.templateContent | excerpt }}...</p>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+
+<section class="card">
+  <h3>Latest News</h3>
+  <ul class="clean">
+  {% for post in collections.news | reverse | slice(0,6) %}
+    <li>
+      <h4><a href="{{ post.url }}">{{ post.data.title }}</a></h4>
+      <div class="small">{{ post.date | dateIso }} • {{ post.data.category or "General" }}</div>
+      <p>{{ post.templateContent | excerpt }}...</p>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+
+<script>
+function calc(){
+  const age=+document.getElementById('age').value||0;
+  const inc=+document.getElementById('inc').value||0;
+  const exp=+document.getElementById('exp').value||0;
+  const yrs=Math.max(0,60-age);
+  const need=Math.max(0,(inc-exp)*yrs);
+  document.getElementById('out').innerHTML = "💡 Recommended coverage: ₹"+Math.round(need).toLocaleString();
+}
+</script>
+{% endblock %}

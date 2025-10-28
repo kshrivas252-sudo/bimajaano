@@ -1,0 +1,7 @@
+{% extends "layouts/base.njk" %}{% set title="Insurance Terms" %}{% block content %}
+<section class="card"><h2>Insurance Terms</h2>
+<ul class="clean">
+{% for term in collections.terms | sort(attribute='data.title') %}
+<li><h4>{{ term.data.title }}</h4><div>{{ term.templateContent | safe }}</div></li>
+{% endfor %}
+</ul></section>{% endblock %}

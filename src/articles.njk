@@ -1,0 +1,10 @@
+{% set collection = collections.articles %}{% set title = "Articles" %}
+{% extends "layouts/base.njk" %}{% block content %}
+<section class="card"><h2>{{ title }}</h2>
+<ul class="clean">
+{% for post in collection | reverse %}
+<li><h4><a href="{{ post.url }}">{{ post.data.title }}</a></h4>
+<div class="small">{{ post.date | dateIso }} • {{ post.data.category or "General" }}</div>
+<p>{{ post.templateContent | excerpt }}...</p></li>
+{% endfor %}
+</ul></section>{% endblock %}
